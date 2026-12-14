@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Montserrat', system-ui, sans-serif; background: #0a0a0a; }
+  ::selection { background: #d4af37; color: #0a0a0a; }
+  ::-webkit-scrollbar { width: 8px; }
+  ::-webkit-scrollbar-track { background: #0a0a0a; }
+  ::-webkit-scrollbar-thumb { background: #a8862a; border-radius: 8px; }
+  section { scroll-margin-top: 80px; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .eyebrow { @apply text-xs sm:text-sm font-medium uppercase tracking-luxe text-gold; }
+  .title { @apply font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-tight text-white; }
+  .gold-text {
+    background: linear-gradient(90deg, #a8862a, #f1d88b, #d4af37, #f1d88b, #a8862a);
+    background-size: 200% auto;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    @apply animate-shimmer;
+  }
+  .divider { @apply mx-auto my-5 h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-sm font-semibold uppercase tracking-widest transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink; }
+  .btn-gold { @apply btn bg-gradient-to-r from-gold-dark via-gold to-gold-light text-ink shadow-[0_8px_30px_rgba(212,175,55,0.35)] hover:shadow-[0_10px_40px_rgba(212,175,55,0.55)] hover:-translate-y-0.5; }
+  .btn-outline { @apply btn border border-gold/70 text-gold hover:bg-gold hover:text-ink; }
+  .btn-ghost { @apply btn border border-white/30 text-white hover:border-white hover:bg-white/10; }
+  .card { @apply rounded-2xl border border-gold/15 bg-ink-800/80 backdrop-blur; }
+  .input { @apply w-full rounded-xl border border-white/10 bg-ink-700 px-4 py-3 text-sm text-white placeholder-white/40 outline-none transition focus:border-gold focus:ring-1 focus:ring-gold; }
+  .label { @apply mb-1.5 block text-xs font-medium uppercase tracking-wider text-white/60; }
+  .reveal { @apply translate-y-10 opacity-0 transition-all duration-1000 ease-out; }
+  .reveal.show { @apply translate-y-0 opacity-100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
